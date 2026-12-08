@@ -4,9 +4,7 @@ function Movieslider() {
   return (
     <div>
       <ul>
-        <li>
-            <MovieCard/>
-        </li>
+        <MovieCard/>
       </ul>
     </div>
   )
