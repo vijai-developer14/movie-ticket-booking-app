@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
 // ==================
@@ -16,14 +16,15 @@ function MovieCard() {
   const {data, isLoading} = useQuery({
     queryKey:['movie-lists'],
     queryFn: ()=>{
-      return fetch('http://localhost:3000/api/movies/get-movies?cursor=5&limit=5').then((res)=>res.json())
+      return fetch(`http://localhost:3000/api/movies/get-movies?cursor=5&limit=5`).then((res)=> res.json())
     }
   })
+
   return (
     <>
     {isLoading ? <p>loading...</p>
       :
-      data.map((x:Movies)=>(
+      data.map((x:any)=>(
         <li>
           <img/>
           <p>{x.title}</p>
