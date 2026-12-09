@@ -1,19 +1,29 @@
 import React from 'react'
 import { useQuery } from '@tanstack/react-query'
 
+// ==================
+interface Movies{
+    movie_id:number,
+    title:string,
+    language:string,
+    duration_mins:number,
+    rating:number,
+    release_date:Date
+}
+
 function MovieCard() {
 
   const {data, isLoading} = useQuery({
     queryKey:['movie-lists'],
-    queryFn:  ()=>{
-      return fetch('http://localhost:3000/api/movies/get-movies').then((res)=>res.json())
+    queryFn: ()=>{
+      return fetch('http://localhost:3000/api/movies/get-movies?cursor=5&limit=5').then((res)=>res.json())
     }
   })
   return (
     <>
     {isLoading ? <p>loading...</p>
       :
-      data.map((x:any)=>(
+      data.map((x:Movies)=>(
         <li>
           <img/>
           <p>{x.title}</p>
@@ -21,7 +31,6 @@ function MovieCard() {
           <p>{x.rating}</p>
         </li>
         ))
-      // console.log(data)
       }
     </>
   )
