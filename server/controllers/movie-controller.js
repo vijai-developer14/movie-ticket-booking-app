@@ -2,8 +2,8 @@ import pool from '../config/db.js'
 
 export const getMovies = async (req, res)=>{
     try{
-        const cursor = parseInt(req.params.cursor) || null
-        const limit = parseInt(req.params.limit) || 2; 
+        const cursor = parseInt(req.query.cursor) || null
+        const limit = parseInt(req.query.limit) || 2; 
         
         var query = 'SELECT * FROM movies'
         const params = [];

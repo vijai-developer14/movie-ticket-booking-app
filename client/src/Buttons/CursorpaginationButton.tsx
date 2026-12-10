@@ -1,8 +1,10 @@
 import React from 'react'
-
-function CursorpaginationButton() {
+interface Props{
+  setNextCursor:React.Dispatch<React.SetStateAction<string>>
+}
+function CursorpaginationButton({setNextCursor}:Props) {
   return (
-    <button>NEXT</button>
+    <button onClick={()=>setNextCursor((prev)=>prev+5)}>NEXT</button>
   )
 }
 

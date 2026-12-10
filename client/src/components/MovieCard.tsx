@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useEffect } from 'react';
+
 
 // ==================
 interface Movies{
@@ -12,7 +12,7 @@ interface Movies{
 }
 
 interface Props{
-  nextCursor:number,
+  nextCursor:string,
   limit:number
 }
 
@@ -22,7 +22,7 @@ function MovieCard({nextCursor, limit}: Props) {
   const {data, isLoading} = useQuery({
     queryKey:['ml', nextCursor, limit],
     queryFn: ()=>{
-      return fetch(`http://localhost:3000/api/movies/get-movies?cursor=8&limit=${limit}`).then((res)=> 
+      return fetch(`http://localhost:3000/api/movies/get-movies?cursor=${nextCursor}&limit=${limit}`).then((res)=> 
         res.json()
       )
 
