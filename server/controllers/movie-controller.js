@@ -3,7 +3,7 @@ import pool from '../config/db.js'
 export const getMovies = async (req, res)=>{
     try{
         const cursor = parseInt(req.params.cursor) || null
-        const limit = parseInt(req.params.limit) || 5; 
+        const limit = parseInt(req.params.limit) || 2; 
         
         var query = 'SELECT * FROM movies'
         const params = [];
@@ -17,7 +17,7 @@ export const getMovies = async (req, res)=>{
 
         const [rows] = await pool.query(query, params)
         
-        const nextCursor = rows.length > 0 ? rows[rows.length - 1] : null 
+        const nextCursor = rows.length > 0 ? rows[rows.length - 1].movie_id : null 
         console.log(rows)
         return res.status(200).json({
             data: rows ,

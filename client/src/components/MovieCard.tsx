@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect } from 'react';
 
 // ==================
 interface Movies{
@@ -11,28 +11,40 @@ interface Movies{
     release_date:Date
 }
 
-function MovieCard() {
+interface Props{
+  nextCursor:number,
+  limit:number
+}
 
+function MovieCard({nextCursor, limit}: Props) {
+  
+  const queryClient = useQueryClient()
   const {data, isLoading} = useQuery({
-    queryKey:['movie-lists'],
+    queryKey:['ml', nextCursor, limit],
     queryFn: ()=>{
-      return fetch(`http://localhost:3000/api/movies/get-movies?cursor=5&limit=5`).then((res)=> res.json())
+      return fetch(`http://localhost:3000/api/movies/get-movies?cursor=8&limit=${limit}`).then((res)=> 
+        res.json()
+      )
+
     }
   })
+
 
   return (
     <>
     {isLoading ? <p>loading...</p>
       :
-      data.map((x:any)=>(
-        <li>
+      data.data.map((x:Movies)=>(
+        <li key={x.movie_id}>
           <img/>
-          <p>{x.title}</p>
+          <p>{x.movie_id}</p>
+          <p><strong>{x.title}</strong></p>
           <p>{x.language}</p>
           <p>{x.rating}</p>
         </li>
         ))
       }
+      {/* <button onClick={()=>queryClient.clear()}>log out</button> */}
     </>
   )
 }
