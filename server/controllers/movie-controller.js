@@ -17,12 +17,14 @@ export const getMovies = async (req, res)=>{
 
         const [rows] = await pool.query(query, params)
         
-        const nextCursor = rows.length > 0 ? rows[rows.length - 1].movie_id : null 
+        const nextCursor = rows.length > 0 ? rows[rows.length - 1].movie_id : null;
+        const prevCursor = rows.length > 0 ? rows[0].movie_id : null
         console.log(rows)
         return res.status(200).json({
             data: rows ,
             pagination:{
                 nextCursor:nextCursor,
+                prevCursor:prevCursor,
                 hasMore: rows.length === limit
             }
 

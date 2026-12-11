@@ -5,12 +5,14 @@ import MovieCard from "./MovieCard";
 function Movieslider() {
   const [nextCursor, setNextCursor] = useState<string>('')
   const [limit, setLimit] = useState<number>(5)
+  const [nextCursorId, setNextCursorId] = useState<string>('')
+
   return (
     <div>
       <ul>
-        <MovieCard nextCursor={nextCursor} limit={limit}/>
+        <MovieCard nextCursor={nextCursor}  limit={limit} setNextCursorId={setNextCursorId}/>
       </ul>
-      <CursorpaginationButton setNextCursor={setNextCursor}/>
+      <CursorpaginationButton setNextCursor={setNextCursor} nextCursorId={nextCursorId}/>
     </div>
   )
 }

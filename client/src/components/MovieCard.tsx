@@ -13,14 +13,15 @@ interface Movies{
 
 interface Props{
   nextCursor:string,
-  limit:number
+  limit:number,
+  setNextCursorId:React.Dispatch<React.SetStateAction<string>>
 }
 
-function MovieCard({nextCursor, limit}: Props) {
+function MovieCard({nextCursor, limit, setNextCursorId}: Props) {
   
   const queryClient = useQueryClient()
   const {data, isLoading} = useQuery({
-    queryKey:['ml', nextCursor, limit],
+    queryKey:['movie-lists', nextCursor, limit],
     queryFn: ()=>{
       return fetch(`http://localhost:3000/api/movies/get-movies?cursor=${nextCursor}&limit=${limit}`).then((res)=> 
         res.json()
@@ -29,6 +30,9 @@ function MovieCard({nextCursor, limit}: Props) {
     }
   })
 
+  if(data){
+    setNextCursorId(data.pagination.nextCursor)
+  }
 
   return (
     <>
