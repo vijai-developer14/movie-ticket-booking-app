@@ -1,17 +1,26 @@
 import React from 'react'
 interface Props{
   setNextCursor:React.Dispatch<React.SetStateAction<string>>,
-  nextCursorId:string
+  nextCursorId:string,
+  showPrev:boolean
 }
 
-function CursorpaginationButton({setNextCursor, nextCursorId}:Props) {
+function CursorpaginationButton({setNextCursor, nextCursorId, showPrev}:Props) {
 
   const pagnationNext = ()=>{
+    
     setNextCursor(nextCursorId)
   }
 
   return (
-    <button onClick={()=>pagnationNext()}>NEXT</button>
+    <>
+      {
+        showPrev ? <button onClick={()=>pagnationNext()}> NEXT </button> 
+        : <button>Next</button>
+      }
+    </>
+      
+    
   )
 }
 

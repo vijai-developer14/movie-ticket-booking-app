@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 
 
 // ==================
@@ -14,12 +14,12 @@ interface Movies{
 interface Props{
   nextCursor:string,
   limit:number,
-  setNextCursorId:React.Dispatch<React.SetStateAction<string>>
+  setNextCursorId:React.Dispatch<React.SetStateAction<string>>,
+  setPrev:React.Dispatch<React.SetStateAction<boolean>>
 }
 
-function MovieCard({nextCursor, limit, setNextCursorId}: Props) {
+function MovieCard({nextCursor, limit, setNextCursorId, setPrev}: Props) {
   
-  const queryClient = useQueryClient()
   const {data, isLoading} = useQuery({
     queryKey:['movie-lists', nextCursor, limit],
     queryFn: ()=>{
@@ -31,7 +31,11 @@ function MovieCard({nextCursor, limit, setNextCursorId}: Props) {
   })
 
   if(data){
-    setNextCursorId(data.pagination.nextCursor)
+    if(data.pagination.nextCursor !== 1)
+      setNextCursorId(data.pagination.nextCursor)
+    else{
+      setPrev(false)
+    }
   }
 
   return (

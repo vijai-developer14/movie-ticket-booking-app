@@ -6,9 +6,9 @@ import App from './App.tsx'
 import { Provider } from 'react-redux';
 const queryClient = new QueryClient()
 createRoot(document.getElementById('root')!).render(
-    <Provider> 
+ 
         <QueryClientProvider client = {queryClient}>
             <App />
         </QueryClientProvider>
-    </Provider>
+
 )
