@@ -49,6 +49,7 @@ function MovieCard({nextCursor, limit, setNextCursorId, setPrev}: Props) {
           <p><strong>{x.title}</strong></p>
           <p>{x.language}</p>
           <p>{x.rating}</p>
+          <button>Book Ticket</button>
         </li>
         ))
       }
