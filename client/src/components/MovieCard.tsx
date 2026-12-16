@@ -44,12 +44,12 @@ function MovieCard({nextCursor, limit, setNextCursorId, setPrev}: Props) {
     {isLoading ? <p>loading...</p>
       :
       data.data.map((x:Movies)=>(
-        <li key={x.movie_id}>
+        <li key={x.movie_id} className='movieCardBg'>
           <img/>
-          <p>{x.movie_id}</p>
-          <p><strong>{x.title}</strong></p>
-          <p>{x.language}</p>
-          <p>{x.rating}</p>
+          {/* <p>{x.movie_id}</p> */}
+          <p className='movieTitle'>{x.title}</p>
+          <p className='movieLang'>Languages: {x.language}</p>
+          <p className='movieRating'>Rating: {x.rating}</p>
           <BookTicket/>
         </li>
         ))

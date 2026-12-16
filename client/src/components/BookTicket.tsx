@@ -4,7 +4,7 @@ function BookTicket() {
     const [filter, setFilter] = useState();
     const [location, setLocation] = useState();
   return (
-    <button>Book Ticket</button>
+    <button className='btBtn'>Book Ticket</button>
   )
 }
 

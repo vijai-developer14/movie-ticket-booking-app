@@ -1,5 +1,14 @@
-
+*{
+ font-family: Verdana, Geneva, Tahoma, sans-serif;   
+}
 .header_bg{display: flex;justify-content: space-between;align-items: center;font-size: 20px;
             max-width: 70%;margin:  0 auto;}
-ul{display: grid;grid-template-columns: repeat(3, 1fr);}
-li{list-style: none;padding: 10px;background-color: rgb(241, 241, 241);margin: 10px;}
+ul{display: grid;grid-template-columns: repeat(5, 1fr);}
+.movieCardBg{list-style: none;padding: 10px;background-color: rgb(255, 255, 255);margin: 10px;
+            border-radius: 10px;border: solid 1px grey;}
+.movieRating{background: rgb(255, 202, 202);padding: 4px 6px;display: inline-block;color: red;
+    border-radius: 4px;text-align: left;margin-bottom: 8px;font-size: 10px;}
+.movieLang{font-size: 12px;color: rgb(0, 139, 239);}
+.btBtn{background-color: rgb(15, 159, 255);border: solid 1px transparent;color: white;padding: 6px;
+        border-radius: 4px;margin-top: auto;}
+.movieTitle{font-size: 14px;font-weight: 700;color: rgb(72, 72, 72);}
